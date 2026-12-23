@@ -4,3 +4,10 @@
     enabled: true
     state: restarted
     daemon_reload: true
+
+- name: Restart lnbits
+  ansible.builtin.service:
+    name: lnbits
+    enabled: true
+    state: restarted
+    daemon_reload: true

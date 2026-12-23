@@ -23,6 +23,7 @@
     repo: https://github.com/lnbits/lnbits.git
   become: true
   become_user: '{{ lnbits_user }}'
+  notify: Restart lnbits
 
 - name: Copying over default lnbits environment variables
   ansible.builtin.copy:
