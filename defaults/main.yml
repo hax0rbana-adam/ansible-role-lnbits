@@ -2,6 +2,9 @@
 # https://github.com/lnbits/lnbits/blob/dev/.env.example
 # lnbits_auth_secret_key:
 
+# This is for additional environment variables for lnbits
+lnbits_env_extra: ""
+
 # set the refspec to "main" if you want rolling releases
 lnbits_git_refspec: v1.7.0
 # set the commit to "HEAD" if you want rolling releases
