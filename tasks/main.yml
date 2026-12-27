@@ -17,13 +17,14 @@
     # clone the repo if it doesn't exist, otherwise update the existing repo
     clone: "{{ not lnbits_repo.stat.exists }}"
     dest: "/usr/local/lnbits"
-    force: true
     refspec: "{{ lnbits_git_refspec }}"
     version: "{{ lnbits_git_commit }}"
     repo: https://github.com/lnbits/lnbits.git
   become: true
   become_user: '{{ lnbits_user }}'
-  notify: Restart lnbits
+  notify:
+    - Installing needed python libraries using uv
+    - Restart lnbits
 
 - name: Copying over default lnbits environment variables
   ansible.builtin.copy:
@@ -117,14 +118,6 @@
       - uv
   become: true
   become_user: '{{ lnbits_user }}'
-
-- name: Installing needed python libraries using uv
-  ansible.builtin.command: /usr/local/lnbits/bin/uv sync --all-extras
-  become: true
-  become_user: '{{ lnbits_user }}'
-  args:
-    chdir: /usr/local/lnbits
-  changed_when: true
 
 - name: Deploying service to run LNBits
   ansible.builtin.template:

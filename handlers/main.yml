@@ -11,3 +11,10 @@
     enabled: true
     state: restarted
     daemon_reload: true
+
+- name: Installing needed python libraries using uv
+  ansible.builtin.command: /usr/local/lnbits/bin/uv sync --all-extras
+  become: true
+  become_user: '{{ lnbits_user }}'
+  args:
+    chdir: /usr/local/lnbits
